@@ -4,6 +4,8 @@ Copy the way you already do. When the text is a mess, press **Ctrl+Space+V** in 
 
 You do not open a chat, and you do not add "please just the formatted text". The shortcut is awkward on purpose, so it never fires while you are typing.
 
+![paste-sloth clean turning a comma-separated list into a markdown table](demo.gif)
+
 ```text
 name,score,city
 ada,10,lagos
@@ -25,6 +27,8 @@ Windows PowerShell:
 ```powershell
 irm https://raw.githubusercontent.com/walsoup/paste-sloth/main/install.ps1 | iex
 ```
+
+![The installer menu. Down, then Enter, points paste-sloth at 1-bit Gemma.](install.gif)
 
 That downloads paste-sloth, finds Python 3.11 or newer, makes a `.venv`, and opens a menu. Enter on the first line asks for an OpenAI-compatible endpoint, key, and model. Down arrow, then Enter, installs [Ollama](https://ollama.com) if it is missing and downloads Gemma 4 E2B at 1-bit (`IQ1_S`, about 2.4 GB), then points paste-sloth at `http://127.0.0.1:11434/v1`. Google does not publish a 1-bit file, so this is an importance-matrix quant of their instruction-tuned weights.
 
@@ -97,9 +101,3 @@ Terminals on Linux paste with Ctrl+Shift+V, not Ctrl+V. Set `paste_keys = "ctrl+
 ## Windows and macOS
 
 Those use pynput: `win32_event_filter` plus `suppress_event()` on Windows, and `darwin_intercept` returning `None` on macOS. Neither has been run here. macOS will ask for Accessibility and Input Monitoring, and Ctrl+Space may already be bound to switching input sources.
-
-## Demo
-
-`demo.gif` is `paste-sloth clean` against a local fake of the OpenAI API: messy comma-separated text in, a markdown table out, and no chat window.
-
-![paste-sloth clean turning a comma-separated list into a markdown table](demo.gif)
