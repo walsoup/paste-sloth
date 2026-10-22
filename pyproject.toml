@@ -1,0 +1,31 @@
+[project]
+name = "paste-sloth"
+version = "0.1.0"
+description = "Copy as usual, press Ctrl+Space+V, and the clipboard is restructured and pasted in place."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "openai>=1.40",
+    "pyperclip>=1.9",
+    "platformdirs>=4.2",
+    "desktop-notifier>=6.0",
+    "evdev>=1.7; sys_platform == 'linux'",
+    "pynput>=1.7; sys_platform == 'win32' or sys_platform == 'darwin'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+paste-sloth = "paste_sloth.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
