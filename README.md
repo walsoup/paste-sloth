@@ -101,3 +101,7 @@ Terminals on Linux paste with Ctrl+Shift+V, not Ctrl+V. Set `paste_keys = "ctrl+
 ## Windows and macOS
 
 Those use pynput: `win32_event_filter` plus `suppress_event()` on Windows, and `darwin_intercept` returning `None` on macOS. Neither has been run here. macOS will ask for Accessibility and Input Monitoring, and Ctrl+Space may already be bound to switching input sources.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
